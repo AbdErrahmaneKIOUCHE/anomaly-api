@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - deployment.yaml
+  - service.yaml
+
+# The pipeline deploys the image it just built (tag "ci"), loaded into an ephemeral
+# kind cluster. A real environment would override this in an overlay, e.g.
+#   newName: ghcr.io/<owner>/anomaly-api
+#   digest: sha256:...
+images:
+  - name: anomaly-api
+    newTag: ci
