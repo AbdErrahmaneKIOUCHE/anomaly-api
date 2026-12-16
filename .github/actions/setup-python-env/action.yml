@@ -1,0 +1,23 @@
+name: Set up Python environment
+description: Install uv and Python, restore the uv cache and sync the locked dependencies.
+
+inputs:
+  python-version:
+    description: Python version to install.
+    default: "3.13"
+
+runs:
+  using: composite
+  steps:
+    - name: Install uv and Python ${{ inputs.python-version }}
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        python-version: ${{ inputs.python-version }}
+        enable-cache: true
+        cache-dependency-glob: uv.lock
+
+    - name: Install locked dependencies
+      shell: bash
+      # --locked fails if uv.lock is out of date with pyproject.toml: CI never
+      # silently resolves different versions than the ones that were reviewed.
+      run: uv sync --locked

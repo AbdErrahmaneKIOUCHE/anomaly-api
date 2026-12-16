@@ -1,0 +1,7 @@
+# zizmor audits the workflows for security issues (script injection, excessive
+# permissions, unpinned or impostor actions, credential persistence, ...).
+rules:
+  # The new `uses: $/...` self-repository syntax is not understood by actionlint
+  # yet, so local actions keep the classic `./` form for now.
+  self-repository:
+    disable: true
